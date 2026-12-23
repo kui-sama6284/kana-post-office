@@ -19,11 +19,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Extract web demo
+      - name: Extract web demo and guided onboarding update
         run: |
           mkdir -p site
           unzip -q kana-post-office-pages.zip -d site
+          unzip -oq kana-guide-audio-update.zip -d site
           test -f site/index.html
+          test -f site/assets/index-CIeRr-ot.js
+          test -f site/assets/index-DtbCKlu1.css
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
